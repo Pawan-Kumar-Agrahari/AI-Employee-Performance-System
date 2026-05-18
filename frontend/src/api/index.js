@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Create Axios instance
 const API = axios.create({
-  baseURL: '/api', // Using Vite proxy
+  baseURL: import.meta.env.VITE_API_URL || '/api', // Uses Render backend URL in production, or Vite proxy locally
 });
 
 // Interceptor to add JWT token
